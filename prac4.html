@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>College Portal Page</title>
+  <style>
+    body {
+      font-family:Verdana, Geneva, Tahoma, sans-serif;
+      margin: 20px;
+      background: #f5f5f5;
+    }
+    h1, h2 {
+      text-align: left;
+      color: #0d47a1;
+    }
+
+    .collapsible {
+      background-color: #1565c0;
+      color: white;
+      cursor: pointer;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      text-align: left;
+      font-size: 16px;
+      border-radius: 5px;
+      margin: 10px 0;
+    }
+    .content {
+      display: none;
+      padding: 10px;
+      background-color: #e3f2fd;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .faq-question {
+      background: #0d47a1;
+      color: white;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+    .faq-answer {
+      display: none;
+      padding: 10px;
+      background: #e8eaf6;
+      border-left: 3px solid #0d47a1;
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center; align-items: center;
+    }
+    .popup-content {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .close {
+      cursor: pointer;
+      float: right;
+      color: red;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+.slider {
+  max-width: 500px;
+  position: relative;
+  margin: 20px auto;
+}
+.slides {
+  display: none;
+  width: 100%;
+  height: 250px;      /* Fixed height */
+  object-fit: cover;  /* Crop/scale image neatly */
+  border-radius: 10px;
+}
+  </style>
+</head>
+<body>
+
+  <h1>🎓 College Portal Page</h1>
+
+
+  <h2>About Our College</h2>
+  <button class="collapsible">Read More</button>
+  <div class="content">
+    <p>Our college, established in 1998, is a center of excellence in education and research. 
+    We offer programs in Engineering, Management, Arts, and Science. 
+    With state-of-the-art labs, libraries, and sports facilities, 
+    we aim to provide holistic development to students.</p>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq">
+    <div class="faq-question">👉 How do I apply for admission?</div>
+    <div class="faq-answer">You can apply online through the official college admission portal. Entrance exams and merit-based admissions are available.</div>
+  </div>
+  <div class="faq">
+    <div class="faq-question">👉 What about placements?</div>
+    <div class="faq-answer">Our placement cell collaborates with top companies like TCS, Infosys, Wipro, and Deloitte. Average placement rate is 85%.</div>
+  </div>
+  <div class="faq">
+    <div class="faq-question">👉 What facilities are available on campus?</div>
+    <div class="faq-answer">We provide modern classrooms, laboratories, a central library, hostel facilities, sports complexes, and Wi-Fi enabled campus.</div>
+  </div>
+
+  <h2>Notice Board</h2>
+  <button id="openPopup">View Latest Notice</button>
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <span class="close" id="closePopup">&times;</span>
+      <h3>📢 Announcement</h3>
+      <p>Mid-semester exams will commence from <b>8th September 2025</b>. 
+      Students are advised to check the exam timetable on the college portal.</p>
+    </div>
+  </div>
+
+  <h2>Campus Life</h2>
+  <div class="slider">
+    <img class="slides" src="https://lnmiit.ac.in/wp-content/uploads/2023/06/1617601410145.jpg">
+    <img class="slides" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX4nxTm96ZuCNCbkjHKyGdwY-IA2VK875l5A&s">
+    <img class="slides" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEa_a1Nu-R9oj_9lNFxPA-odzZWsBh7qzgxw&s">
+    <img class="slides" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvnvGIMxSRlnIYIkeT0o3G_tN_343nPzdf_w&s">
+  </div>
+
+
+  <script>
+
+    const coll = document.querySelector(".collapsible");
+    const content = document.querySelector(".content");
+    coll.addEventListener("click", () => {
+      content.style.display = (content.style.display === "block") ? "none" : "block";
+    });
+
+
+    document.querySelectorAll(".faq-question").forEach((q) => {
+      q.addEventListener("click", () => {
+        const answer = q.nextElementSibling;
+        answer.style.display = (answer.style.display === "block") ? "none" : "block";
+      });
+    });
+
+
+    const popup = document.getElementById("popup");
+    document.getElementById("openPopup").onclick = () => popup.style.display = "flex";
+    document.getElementById("closePopup").onclick = () => popup.style.display = "none";
+
+    let index = 0;
+    function showSlides() {
+      const slides = document.getElementsByClassName("slides");
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      index++;
+      if (index > slides.length) index = 1;
+      slides[index - 1].style.display = "block";
+      setTimeout(showSlides, 2500); 
+    }
+    showSlides();
+  </script>
+
+</body>
+</html>
